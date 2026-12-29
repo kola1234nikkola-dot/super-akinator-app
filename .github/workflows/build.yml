@@ -31,7 +31,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.buildozer
-          key: buildozer-v2-ak-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v3-ak-${{ hashFiles('buildozer.spec') }}
 
       - name: Install Android SDK 33 and Build-Tools 34.0.0
         run: |
@@ -43,7 +43,8 @@ jobs:
             unzip -q cmdtools.zip
             mv cmdline-tools "$SDK_DIR/cmdline-tools/latest"
           fi
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-33" "build-tools;34.0.0" > /dev/null
+          (yes || true) | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" --licenses > /dev/null
+          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-33" "build-tools;34.0.0"
 
       - name: Install Buildozer and pinned Cython
         run: |
