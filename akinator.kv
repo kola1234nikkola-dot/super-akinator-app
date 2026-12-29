@@ -1,0 +1,280 @@
+#:kivy 1.0
+
+<WrapButton@Button>:
+    halign: "center"
+    valign: "middle"
+    text_size: self.width - dp(24), None
+    padding: [dp(10), dp(8)]
+    background_normal: ""
+    background_down: ""
+    bg_color: [0.18, 0.16, 0.36, 1]
+    canvas.before:
+        Color:
+            rgba: self.bg_color if self.state == "normal" else [self.bg_color[0]*0.75, self.bg_color[1]*0.75, self.bg_color[2]*0.75, 1]
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(14)]
+
+<DarkScreen@Screen>:
+    canvas.before:
+        Color:
+            rgba: [0.06, 0.05, 0.14, 1]
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<MenuScreen@DarkScreen>:
+    name: "menu"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(12)
+        Label:
+            text: "[b]ВЕЛИКИЙ СУПЕР-АКИНАТОР[/b]"
+            markup: True
+            font_size: "24sp"
+            color: [1, 0.84, 0.25, 1]
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(46)
+        Label:
+            id: lbl_menu_info
+            text: "База героев и статистика"
+            font_size: "15sp"
+            color: [0.75, 0.85, 1, 1]
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(56)
+        WrapButton:
+            text: "[b]Загадать героя[/b]\n(Джинн угадывает вашего персонажа)"
+            markup: True
+            font_size: "17sp"
+            bg_color: [0.16, 0.43, 0.65, 1]
+            on_release: app.start_smart_game()
+        WrapButton:
+            text: "[b]Тайна Джинна[/b]\n(Отгадай героя своими вопросами)"
+            markup: True
+            font_size: "17sp"
+            bg_color: [0.38, 0.18, 0.58, 1]
+            on_release: app.start_reverse_game()
+        WrapButton:
+            text: "[b]Супер-Мастер Базы[/b]\n(Добавить или изменить героя)"
+            markup: True
+            font_size: "17sp"
+            bg_color: [0.16, 0.48, 0.38, 1]
+            on_release: app.open_master_db()
+        ScrollView:
+            do_scroll_x: False
+            Label:
+                id: lbl_menu_ach
+                text: ""
+                font_size: "14sp"
+                color: [1, 0.88, 0.4, 1]
+                halign: "left"
+                valign: "top"
+                text_size: self.width, None
+                size_hint_y: None
+                height: self.texture_size[1]
+
+<SmartScreen@DarkScreen>:
+    name: "smart"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(14)
+        spacing: dp(10)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(8)
+            WrapButton:
+                text: "Меню"
+                size_hint_x: 0.28
+                bg_color: [0.45, 0.18, 0.22, 1]
+                on_release: app.go_menu()
+            Label:
+                id: lbl_smart_status
+                text: "Вопрос #1"
+                font_size: "15sp"
+                color: [1, 0.85, 0.3, 1]
+        Label:
+            id: lbl_smart_mood
+            text: ""
+            font_size: "15sp"
+            color: [0.55, 0.92, 1, 1]
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(72)
+        ScrollView:
+            do_scroll_x: False
+            Label:
+                id: lbl_smart_question
+                text: ""
+                markup: True
+                font_size: "20sp"
+                color: [1, 1, 1, 1]
+                halign: "center"
+                valign: "middle"
+                text_size: self.width - dp(16), None
+                size_hint_y: None
+                height: max(dp(160), self.texture_size[1])
+        GridLayout:
+            cols: 2
+            size_hint_y: None
+            height: dp(130)
+            spacing: dp(10)
+            WrapButton:
+                text: "[b]ДА[/b]"
+                markup: True
+                font_size: "18sp"
+                bg_color: [0.14, 0.55, 0.28, 1]
+                on_release: app.smart_answer("1")
+            WrapButton:
+                text: "[b]НЕТ[/b]"
+                markup: True
+                font_size: "18sp"
+                bg_color: [0.62, 0.18, 0.22, 1]
+                on_release: app.smart_answer("0")
+            WrapButton:
+                text: "Не знаю"
+                font_size: "16sp"
+                bg_color: [0.25, 0.35, 0.48, 1]
+                on_release: app.smart_answer("2")
+            WrapButton:
+                text: "Шаг назад"
+                font_size: "16sp"
+                bg_color: [0.36, 0.26, 0.55, 1]
+                on_release: app.smart_back()
+
+<ReverseScreen@DarkScreen>:
+    name: "reverse"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(14)
+        spacing: dp(8)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(8)
+            WrapButton:
+                text: "Меню"
+                size_hint_x: 0.25
+                bg_color: [0.45, 0.18, 0.22, 1]
+                on_release: app.go_menu()
+            Label:
+                id: lbl_rev_status
+                text: "Тайна Джинна | Вопросов: 0"
+                font_size: "14sp"
+                color: [1, 0.85, 0.3, 1]
+            WrapButton:
+                text: "Подсказка"
+                size_hint_x: 0.30
+                bg_color: [0.55, 0.42, 0.12, 1]
+                on_release: app.reverse_hint()
+        Label:
+            id: lbl_rev_feedback
+            text: "Задайте вопрос о персонаже или введите его имя!"
+            markup: True
+            font_size: "15sp"
+            color: [0.6, 0.95, 1, 1]
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(68)
+        ScrollView:
+            id: sv_rev_history
+            do_scroll_x: False
+            Label:
+                id: lbl_rev_history
+                text: ""
+                markup: True
+                font_size: "15sp"
+                color: [0.95, 0.95, 1, 1]
+                halign: "left"
+                valign: "top"
+                text_size: self.width - dp(12), None
+                size_hint_y: None
+                height: max(dp(120), self.texture_size[1])
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(6)
+            TextInput:
+                id: inp_rev_query
+                hint_text: "Вопрос или имя героя..."
+                multiline: False
+                font_size: "16sp"
+                on_text_validate: app.reverse_send()
+            WrapButton:
+                text: "Спросить"
+                size_hint_x: 0.28
+                bg_color: [0.16, 0.48, 0.38, 1]
+                on_release: app.reverse_send()
+            WrapButton:
+                text: "Угадать"
+                size_hint_x: 0.28
+                bg_color: [0.58, 0.25, 0.62, 1]
+                on_release: app.reverse_guess()
+
+<MasterScreen@DarkScreen>:
+    name: "master"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(14)
+        spacing: dp(8)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(8)
+            WrapButton:
+                text: "Меню"
+                size_hint_x: 0.25
+                bg_color: [0.45, 0.18, 0.22, 1]
+                on_release: app.go_menu()
+            Label:
+                id: lbl_master_title
+                text: "Супер-Мастер Базы"
+                font_size: "16sp"
+                color: [1, 0.85, 0.3, 1]
+            WrapButton:
+                text: "+ Герой"
+                size_hint_x: 0.28
+                bg_color: [0.14, 0.55, 0.28, 1]
+                on_release: app.master_add_popup()
+        BoxLayout:
+            size_hint_y: None
+            height: dp(46)
+            spacing: dp(8)
+            TextInput:
+                id: inp_master_search
+                hint_text: "Поиск по имени или тегу..."
+                multiline: False
+                font_size: "16sp"
+                on_text: app.master_search(self.text)
+            WrapButton:
+                text: "Сброс"
+                size_hint_x: 0.24
+                bg_color: [0.28, 0.32, 0.45, 1]
+                on_release: app.master_reset_search()
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: box_master_list
+                cols: 1
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+
+ScreenManager:
+    id: sm
+    MenuScreen:
+    SmartScreen:
+    ReverseScreen:
+    MasterScreen:
