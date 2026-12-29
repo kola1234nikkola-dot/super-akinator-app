@@ -1,12 +1,18 @@
 #:kivy 1.0
 
+<Label>:
+    font_name: "game_font.ttf"
+
 <WrapButton@Button>:
+    font_name: "game_font.ttf"
     halign: "center"
     valign: "middle"
     text_size: self.width - dp(24), None
     padding: [dp(10), dp(8)]
+    color: [1, 1, 1, 1]
     background_normal: ""
     background_down: ""
+    background_color: [0, 0, 0, 0]
     bg_color: [0.18, 0.16, 0.36, 1]
     canvas.before:
         Color:
@@ -28,52 +34,59 @@
     name: "menu"
     BoxLayout:
         orientation: "vertical"
-        padding: dp(16)
-        spacing: dp(12)
+        padding: dp(14)
+        spacing: dp(8)
         Label:
             text: "[b]ВЕЛИКИЙ СУПЕР-АКИНАТОР[/b]"
             markup: True
-            font_size: "24sp"
+            font_size: "22sp"
             color: [1, 0.84, 0.25, 1]
             halign: "center"
             valign: "middle"
             text_size: self.width, None
             size_hint_y: None
-            height: dp(46)
+            height: dp(38)
+        Image:
+            source: "genie_cover.png"
+            allow_stretch: True
+            keep_ratio: True
+            size_hint_y: None
+            height: dp(138)
         Label:
             id: lbl_menu_info
             text: "База героев и статистика"
-            font_size: "15sp"
+            font_size: "14sp"
             color: [0.75, 0.85, 1, 1]
             halign: "center"
             valign: "middle"
             text_size: self.width, None
             size_hint_y: None
-            height: dp(56)
+            height: dp(46)
         WrapButton:
-            text: "[b]Загадать героя[/b]\n(Джинн угадывает вашего персонажа)"
+            text: "[b]🔮 Загадать героя[/b]\n(Джинн угадывает вашего персонажа)"
             markup: True
-            font_size: "17sp"
+            font_size: "16sp"
             bg_color: [0.16, 0.43, 0.65, 1]
             on_release: app.start_smart_game()
         WrapButton:
-            text: "[b]Тайна Джинна[/b]\n(Отгадай героя своими вопросами)"
+            text: "[b]✨ Тайна Джинна[/b]\n(Отгадай героя своими вопросами)"
             markup: True
-            font_size: "17sp"
+            font_size: "16sp"
             bg_color: [0.38, 0.18, 0.58, 1]
             on_release: app.start_reverse_game()
         WrapButton:
-            text: "[b]Супер-Мастер Базы[/b]\n(Добавить или изменить героя)"
+            text: "[b]📜 Супер-Мастер Базы[/b]\n(Добавить или изменить героя)"
             markup: True
-            font_size: "17sp"
+            font_size: "16sp"
             bg_color: [0.16, 0.48, 0.38, 1]
             on_release: app.open_master_db()
         ScrollView:
+            size_hint_y: 0.45
             do_scroll_x: False
             Label:
                 id: lbl_menu_ach
                 text: ""
-                font_size: "14sp"
+                font_size: "13sp"
                 color: [1, 0.88, 0.4, 1]
                 halign: "left"
                 valign: "top"
